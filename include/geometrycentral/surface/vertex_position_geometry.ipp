@@ -126,6 +126,17 @@ inline Vector3 VertexPositionGeometry::faceNormal(Face f) const {
   return normal;
 }
 
+// Face centroid
+inline Vector3 VertexPositionGeometry::faceCentroid(Face f) const {
+  Vector3 center{ 0., 0., 0. };
+  double degree = 0.;
+  for (Vertex v : f.adjacentVertices()) {
+    center += vertexPositions[v];
+    degree += 1.;
+  }
+  return center / degree;
+}
+
 
 inline Vector3 VertexPositionGeometry::halfedgeVector(Halfedge he) const {
   return vertexPositions[he.tipVertex()] - vertexPositions[he.tailVertex()];
